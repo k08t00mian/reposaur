@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reposaur — Watch your GitHub repo evolve in 3D</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <div id="landing">
+    <div class="landing-inner">
+      <div class="logo">🦕</div>
+      <h1>Reposaur</h1>
+      <p class="tagline">Watch any GitHub repo evolve as a living 3D organism</p>
+      <form id="repo-form">
+        <input id="repo-url" type="text" placeholder="https://github.com/owner/repo" required autocomplete="off" />
+        <input id="gh-token" type="password" placeholder="GitHub token (optional — avoids rate limits)" />
+        <button id="load-btn" type="submit">Visualize →</button>
+      </form>
+      <p id="error-msg" class="error"></p>
+      <p class="hint">No backend. Your token never leaves the browser.</p>
+    </div>
+  </div>
+
+  <div id="overlay" style="display:none">
+    <div class="spinner"></div>
+    <p id="overlay-msg">Loading…</p>
+  </div>
+
+  <div id="hud" style="display:none">
+    <div class="hud-top">
+      <div class="commit-info">
+        <span id="commit-date" class="commit-date"></span>
+        <span id="commit-author" class="commit-author"></span>
+        <p id="commit-msg" class="commit-msg"></p>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-bar"></div>
+    </div>
+    <div class="hud-controls">
+      <button id="play-btn" data-playing="false">▶</button>
+      <select id="speed-select">
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option>
+        <option value="2">2×</option>
+        <option value="4">4×</option>
+      </select>
+      <input id="scrubber" type="range" min="0" max="100" value="0" />
+      <button id="record-btn">⏺ Record</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
